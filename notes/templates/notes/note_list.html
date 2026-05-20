@@ -1,0 +1,28 @@
+<h1>My Notes</h1>
+
+<a href="{% url 'note_create' %}">Create Note</a>
+<a href="{% url 'category_create' %}">Create Category</a>
+
+<hr>
+
+{% for note in object_list %}
+
+<h2>
+    <a href="{% url 'note_detail' note.pk %}">
+        {{ note.title }}
+    </a>
+</h2>
+
+<p>{{ note.content }}</p>
+
+{% if note.is_pinned %}
+<p>📌 Pinned</p>
+{% endif %}
+
+<a href="{% url 'note_update' note.pk %}">Edit</a>
+
+<a href="{% url 'note_delete' note.pk %}">Delete</a>
+
+<hr>
+
+{% endfor %}
